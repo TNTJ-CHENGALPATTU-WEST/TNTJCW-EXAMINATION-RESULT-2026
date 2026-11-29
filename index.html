@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -64,7 +65,7 @@ box-shadow:
 0 0 0 70px #ffffff06;
 }
 
-/* LOGO AND ORGANIZATION */
+/* LOGO */
 
 .topline{
 max-width:1050px;
@@ -76,8 +77,6 @@ position:relative;
 z-index:1;
 }
 
-/* PERFECT CIRCULAR LOGO */
-
 .logo{
 width:82px;
 height:82px;
@@ -85,14 +84,10 @@ min-width:82px;
 object-fit:cover;
 object-position:center;
 display:block;
-
 border-radius:50%;
 background:transparent;
-
 border:2px solid var(--gold);
-
 padding:0;
-
 box-shadow:
 0 0 0 4px #ffffff18,
 0 8px 25px #0004;
@@ -112,7 +107,7 @@ color:#b7d0c2;
 margin-top:5px;
 }
 
-/* TITLE SECTION */
+/* TITLE */
 
 .hero-content{
 max-width:900px;
@@ -428,7 +423,7 @@ color:#456254;
 letter-spacing:1px;
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
 
 @media(max-width:600px){
 
@@ -496,87 +491,227 @@ font-size:22px;
 
 }
 
-/* PRINT / PDF MARKSHEET */
+/* ==========================================
+   PRINT / PDF MARKSHEET - FIXED
+========================================== */
 
 @media print{
 
-body{
-background:#fff;
+@page{
+size:A4 portrait;
+margin:15mm;
 }
 
-.hero{
-padding:12px;
-color:#10251f;
-background:#fff;
+html,body{
+width:100%;
+min-height:0;
+margin:0!important;
+padding:0!important;
+background:#fff!important;
+color:#10251f!important;
+font-family:Arial,sans-serif!important;
+-webkit-print-color-adjust:exact!important;
+print-color-adjust:exact!important;
 }
 
-.hero:after,
+/* KEEP MAIN AND LOOKUP VISIBLE */
+
+main{
+display:block!important;
+width:100%!important;
+max-width:none!important;
+margin:0!important;
+padding:0!important;
+position:static!important;
+}
+
+.lookup{
+display:block!important;
+width:100%!important;
+margin:0!important;
+padding:0!important;
+border:0!important;
+border-radius:0!important;
+box-shadow:none!important;
+background:#fff!important;
+}
+
+/* HIDE SEARCH ELEMENTS ONLY */
+
+.lookup-head,
+.search-row,
+.hint,
+#notice,
 .hero-content,
-.lookup,
 .footer,
 .actions{
 display:none!important;
 }
 
-.topline{
-justify-content:center;
-}
-
-.logo{
-width:75px;
-height:75px;
-min-width:75px;
-border-radius:50%;
-border:2px solid var(--gold);
-}
-
-.org{
-color:#10251f;
-}
-
-.district{
-color:#52645a;
-}
+/* ORGANIZATION HEADER */
 
 .hero{
 display:block!important;
+position:static!important;
+overflow:visible!important;
+width:100%!important;
+padding:10px 0 20px!important;
+margin:0!important;
+background:#fff!important;
+color:#10251f!important;
 }
+
+.hero:after{
+display:none!important;
+}
+
+.topline{
+display:flex!important;
+justify-content:center!important;
+align-items:center!important;
+gap:16px!important;
+max-width:none!important;
+margin:0 auto!important;
+}
+
+.logo{
+display:block!important;
+width:75px!important;
+height:75px!important;
+min-width:75px!important;
+object-fit:cover!important;
+border-radius:50%!important;
+border:2px solid #c7a66a!important;
+box-shadow:none!important;
+}
+
+.org{
+color:#10251f!important;
+font-size:12px!important;
+}
+
+.district{
+color:#52645a!important;
+font-size:11px!important;
+}
+
+/* RESULT CARD */
 
 .result{
 display:block!important;
-max-width:none;
-margin:10px;
-border:2px solid #1b6045;
-box-shadow:none;
+visibility:visible!important;
+position:static!important;
+width:100%!important;
+max-width:none!important;
+margin:12px 0!important;
+padding:0!important;
+border:2px solid #1b6045!important;
+border-radius:12px!important;
+overflow:visible!important;
+background:#fff!important;
+box-shadow:none!important;
+page-break-inside:avoid!important;
 }
 
 .result-top{
-background:#fff;
+display:flex!important;
+justify-content:space-between!important;
+align-items:center!important;
+padding:22px!important;
+background:#f0f7f1!important;
 }
+
+.student-label{
+color:#52645a!important;
+}
+
+.student-name{
+color:#10251f!important;
+font-size:25px!important;
+}
+
+.reg{
+color:#52645a!important;
+}
+
+/* DETAILS */
 
 .details{
-grid-template-columns:repeat(3,1fr);
+display:grid!important;
+grid-template-columns:repeat(3,minmax(0,1fr))!important;
+gap:1px!important;
+background:#e4eae5!important;
 }
+
+.detail{
+display:block!important;
+padding:20px 15px!important;
+background:#fff!important;
+}
+
+.detail span{
+display:block!important;
+color:#66756f!important;
+}
+
+.detail strong{
+display:block!important;
+color:#10251f!important;
+font-size:14px!important;
+}
+
+/* MARKS PANEL */
 
 .mark-panel{
-background:#10251f!important;
-print-color-adjust:exact;
--webkit-print-color-adjust:exact;
+display:flex!important;
+justify-content:space-between!important;
+align-items:center!important;
+margin:18px 20px 20px!important;
+padding:20px 22px!important;
+border-radius:10px!important;
+background:#071d18!important;
+color:#fff!important;
+print-color-adjust:exact!important;
+-webkit-print-color-adjust:exact!important;
 }
 
+.mark-panel span{
+color:#bfd3c7!important;
+}
+
+.mark-value{
+color:#e4c98e!important;
+font-size:34px!important;
+}
+
+.mark-note{
+color:#b8c9bf!important;
+}
+
+/* SIGNATURES */
+
 .signature-print{
-display:flex;
-justify-content:space-between;
-gap:15px;
-margin:75px 22px 20px;
-text-align:center;
-font-size:10px;
+display:flex!important;
+justify-content:space-between!important;
+align-items:flex-end!important;
+gap:15px!important;
+margin:85px 10px 20px!important;
+text-align:center!important;
+font-size:10px!important;
+color:#10251f!important;
+page-break-inside:avoid!important;
 }
 
 .signature-print div{
-width:33%;
-border-top:1px solid #333;
-padding-top:8px;
+width:33%!important;
+border-top:1px solid #333!important;
+padding-top:8px!important;
+}
+
+/* PREVENT EXTRA ELEMENTS */
+
+button{
+display:none!important;
 }
 
 }
@@ -779,11 +914,8 @@ Official Result Portal
 const API_URL = "https://script.google.com/macros/s/AKfycbzpYge--za4bWgU0s64-_EVaf5sYG_ZklevZaBvcU343wOsZ-FxJNN5ZM1ylpW-y8LC/exec";
 
 const form = document.getElementById("searchForm");
-
 const btn = document.getElementById("searchBtn");
-
 const notice = document.getElementById("notice");
-
 const card = document.getElementById("resultCard");
 
 let currentStudent = null;
@@ -794,9 +926,7 @@ let currentStudent = null;
 function showNotice(message,type){
 
 notice.textContent = message;
-
 notice.className = type;
-
 notice.style.display = "block";
 
 }
@@ -807,9 +937,7 @@ notice.style.display = "block";
 function hideNotice(){
 
 notice.textContent = "";
-
 notice.className = "";
-
 notice.style.display = "none";
 
 }
@@ -878,7 +1006,6 @@ currentStudent = null;
 const reg =
 document.getElementById("regInput").value.trim();
 
-
 if(!reg){
 
 showNotice(
@@ -890,30 +1017,14 @@ return;
 
 }
 
-
-if(API_URL.includes("PASTE_YOUR")){
-
-showNotice(
-"The result portal is not connected yet. Please contact the examination administrator.",
-"error"
-);
-
-return;
-
-}
-
-
 btn.disabled = true;
-
 btn.textContent = "Searching...";
-
 
 try{
 
 const data = await jsonp(
 API_URL + "?reg=" + encodeURIComponent(reg)
 );
-
 
 if(!data || !data.success){
 
@@ -924,29 +1035,34 @@ data?.message ||
 
 }
 
-
 const s = data.student;
+
+if(!s){
+
+throw new Error("Student information is missing from the server response.");
+
+}
 
 currentStudent = s;
 
 
+/* DISPLAY STUDENT DETAILS */
+
 document.getElementById("studentName").textContent =
 s.name || "—";
-
 
 document.getElementById("studentReg").textContent =
 s.reg || reg;
 
-
 document.getElementById("studentBranch").textContent =
 s.branch || "—";
 
+/* KEEP AAA EXACTLY AS RECEIVED */
 
 document.getElementById("studentAttendance").textContent =
 s.attendance !== "" && s.attendance != null
 ? s.attendance
 : "—";
-
 
 document.getElementById("studentMark").textContent =
 s.mark !== "" && s.mark != null
@@ -954,20 +1070,19 @@ s.mark !== "" && s.mark != null
 : "Not Published";
 
 
-card.style.display = "block";
+/* SHOW RESULT */
 
+card.style.display = "block";
 
 showNotice(
 "Result record found. You can download your marksheet below.",
 "info"
 );
 
-
 card.scrollIntoView({
 behavior:"smooth",
 block:"start"
 });
-
 
 }catch(err){
 
@@ -980,7 +1095,6 @@ err.message ||
 }finally{
 
 btn.disabled = false;
-
 btn.innerHTML = "View Result →";
 
 }
@@ -988,16 +1102,23 @@ btn.innerHTML = "View Result →";
 });
 
 
-/* DOWNLOAD MARKSHEET */
+/* DOWNLOAD / PRINT MARKSHEET */
 
 document.getElementById("downloadBtn")
 .addEventListener("click",()=>{
 
-if(currentStudent){
+if(!currentStudent){
 
-window.print();
+showNotice(
+"Please search for a result before downloading the marksheet.",
+"error"
+);
+
+return;
 
 }
+
+window.print();
 
 });
 
