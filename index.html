@@ -4,190 +4,450 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071d18">
+<meta name="theme-color" content="#073c2c">
 
-<title>Examination Results 2026 | TNTJ Chengalpattu West District</title>
+<title>Daruth Thowheed Madrasa | Examination Results 2026</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- PDF Download Library -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <style>
+:root {
+    --green: #073c2c;
+    --green-dark: #04291f;
+    --green-light: #0d6548;
+    --gold: #c9a653;
+    --gold-light: #f0d99a;
+    --white: #ffffff;
+    --text: #17251f;
+    --muted: #68786f;
+    --bg: #f4f7f4;
+}
+
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-    background: #071d18;
-    color: #ffffff;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
 }
 
-.page {
-    width: 100%;
-    max-width: 850px;
-    margin: auto;
-    padding: 25px 18px 45px;
+button, input {
+    font-family: inherit;
 }
 
-.hero {
-    text-align: center;
-    padding: 20px 10px 30px;
-}
+/* TOP BAR */
 
-.bismillah {
-    font-size: 25px;
-    color: #e6c875;
-    margin-bottom: 18px;
-    direction: rtl;
-}
-
-.logo {
-    width: 105px;
-    height: 105px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto 15px;
-}
-
-.org-name {
-    font-size: 23px;
-    font-weight: 800;
-    color: #f3d88b;
-    line-height: 1.5;
-}
-
-.district-name {
-    font-size: 14px;
-    color: #ffffff;
-    margin-top: 5px;
-    letter-spacing: 1px;
-}
-
-.hero-title {
-    margin-top: 25px;
-    font-size: 27px;
-    font-weight: 800;
-    color: #ffffff;
-}
-
-.hero-subtitle {
-    color: #d4bd7d;
-    font-size: 13px;
-    margin-top: 8px;
-    letter-spacing: 1.5px;
-}
-
-.lookup {
-    background: #102c24;
-    border: 1px solid rgba(218,190,119,0.35);
-    border-radius: 18px;
-    padding: 25px;
-    margin-top: 10px;
-}
-
-.lookup-head {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.lookup-head h2 {
-    color: #f3d88b;
-    font-size: 21px;
-}
-
-.lookup-head p {
-    color: #b8c8c0;
-    font-size: 13px;
-    margin-top: 7px;
-}
-
-.search-row {
+.topbar {
+    background: var(--green-dark);
+    color: #e8dfc6;
+    padding: 9px 5%;
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 1px;
     gap: 10px;
 }
 
-.search-row input {
+.topbar-right {
+    color: var(--gold-light);
+    font-weight: 700;
+}
+
+/* HEADER */
+
+.header {
+    background: var(--green);
+    color: white;
+    padding: 17px 5%;
+    border-bottom: 3px solid var(--gold);
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-logo {
+    width: 67px;
+    height: 67px;
+    object-fit: contain;
+    background: white;
+    padding: 4px;
+    border-radius: 50%;
+}
+
+.brand-text h1 {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: .4px;
+}
+
+.brand-text p {
+    color: var(--gold-light);
+    font-size: 11px;
+    margin-top: 6px;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+}
+
+.header-label {
+    text-align: right;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #d7e6dc;
+    letter-spacing: 1px;
+}
+
+.header-label strong {
+    display: block;
+    color: var(--gold-light);
+    font-size: 12px;
+}
+
+/* NAVIGATION */
+
+.nav {
+    background: #ffffff;
+    border-bottom: 1px solid #e5ebe6;
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 14px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-title {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.nav-status {
+    color: #24744f;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #28a56a;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(201,166,83,.18), transparent 30%),
+        linear-gradient(125deg, #052e22 0%, #07523b 55%, #0a6848 100%);
+    color: white;
+    padding: 72px 6% 85px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid rgba(240,217,154,.16);
+    border-radius: 50%;
+    right: -100px;
+    top: -150px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 1px solid rgba(240,217,154,.12);
+    border-radius: 50%;
+    right: 20px;
+    bottom: -170px;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: var(--gold-light);
+    border: 1px solid rgba(240,217,154,.45);
+    border-radius: 30px;
+    padding: 8px 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    margin-bottom: 23px;
+}
+
+.hero h2 {
+    font-size: clamp(30px, 5vw, 52px);
+    line-height: 1.13;
+    font-weight: 900;
+    max-width: 780px;
+}
+
+.hero h2 span {
+    color: var(--gold-light);
+}
+
+.hero-description {
+    margin-top: 20px;
+    max-width: 650px;
+    color: #d6e6dd;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-meta {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.meta-item {
+    border-left: 2px solid var(--gold);
+    padding-left: 12px;
+}
+
+.meta-item small {
+    display: block;
+    color: #b9d0c4;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    margin-bottom: 6px;
+}
+
+.meta-item strong {
+    font-size: 13px;
+    color: white;
+}
+
+/* CONTENT */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.content-area {
+    margin-top: -32px;
+    position: relative;
+    z-index: 5;
+}
+
+/* SEARCH CARD */
+
+.search-card {
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(16,50,35,.10);
+    border: 1px solid #e8eee9;
+    padding: 35px;
+}
+
+.search-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 27px;
+}
+
+.section-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a07d32;
+    font-weight: 900;
+    margin-bottom: 9px;
+}
+
+.search-heading h3 {
+    font-size: 25px;
+    color: var(--green);
+    font-weight: 900;
+}
+
+.search-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.search-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    background: #eaf3ed;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.search-form {
+    display: flex;
+    gap: 12px;
+}
+
+.search-form input {
     flex: 1;
     min-width: 0;
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid #48685b;
-    outline: none;
-    font-size: 16px;
+    padding: 17px 18px;
+    border: 1px solid #dce6de;
     background: #f8faf8;
-    color: #10251d;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #1c3026;
+    outline: none;
+    transition: .2s;
 }
 
-.search-row button {
-    padding: 14px 23px;
+.search-form input:focus {
+    border-color: #32825d;
+    box-shadow: 0 0 0 3px rgba(50,130,93,.10);
+}
+
+.primary-button {
+    padding: 16px 27px;
+    background: linear-gradient(135deg,#d6b65f,#b18a36);
     border: none;
     border-radius: 10px;
-    background: linear-gradient(135deg,#e6cc82,#b58b39);
-    color: #10251d;
-    font-weight: 800;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.search-row button:disabled,
-.actions button:disabled {
-    opacity: 0.6;
-    cursor: wait;
-}
-
-.hint {
-    color: #a9bdb2;
+    color: #17251f;
+    font-weight: 900;
     font-size: 12px;
-    margin-top: 12px;
-    text-align: center;
+    letter-spacing: .8px;
+    cursor: pointer;
+    transition: .2s;
+    white-space: nowrap;
 }
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(177,138,54,.25);
+}
+
+.primary-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.search-help {
+    margin-top: 14px;
+    color: #89968e;
+    font-size: 11px;
+}
+
+/* NOTICE */
 
 #notice {
     display: none;
-    margin-top: 18px;
-    padding: 12px;
+    padding: 13px 16px;
+    margin-top: 20px;
     border-radius: 9px;
-    text-align: center;
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 #notice.error {
     display: block;
-    color: #ffd1d1;
-    background: #542727;
+    color: #9b2929;
+    background: #fff0f0;
+    border: 1px solid #f3d0d0;
 }
 
 #notice.success {
     display: block;
-    color: #c9f7d8;
-    background: #16432f;
+    color: #17613e;
+    background: #eaf7ef;
+    border: 1px solid #cce8d6;
 }
+
+/* RESULT */
 
 .result {
     display: none;
-    margin-top: 25px;
+    margin-top: 35px;
 }
 
-.result-heading {
-    text-align: center;
-    color: #e9ce86;
-    font-size: 20px;
-    margin-bottom: 15px;
+.result-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+    gap: 15px;
 }
+
+.result-top h3 {
+    color: var(--green);
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.verified-label {
+    background: #e8f5ed;
+    color: #17613e;
+    font-size: 10px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+
+/* MARKSHEET */
 
 .marksheet {
     background: #ffffff;
     color: #17251f;
     padding: 30px;
-    border-radius: 12px;
     border: 4px double #b18b42;
+    border-radius: 10px;
 }
 
 .sheet-header {
@@ -310,54 +570,266 @@ body {
     color: #777;
 }
 
-.actions {
+/* DOWNLOAD */
+
+.download-area {
     display: flex;
     justify-content: center;
-    margin-top: 18px;
+    margin-top: 20px;
 }
 
-.actions button {
+.download-button {
+    background: var(--green);
+    color: white;
+    padding: 16px 28px;
     border: none;
-    padding: 15px 28px;
     border-radius: 10px;
-    background: linear-gradient(135deg,#e6cc82,#b58b39);
-    color: #10251d;
-    font-size: 15px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .7px;
     cursor: pointer;
+    transition: .2s;
 }
 
-.footer {
+.download-button:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+}
+
+.download-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+/* INFORMATION */
+
+.info-section {
+    padding: 75px 0 65px;
+}
+
+.info-heading {
     text-align: center;
-    color: #8da69a;
-    font-size: 11px;
-    margin-top: 35px;
+    margin-bottom: 32px;
+}
+
+.info-heading small {
+    color: #a17d31;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.info-heading h3 {
+    color: var(--green);
+    font-size: 27px;
+    font-weight: 900;
+    margin-top: 10px;
+}
+
+.info-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+}
+
+.info-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e7ece8;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(20,50,30,.035);
+}
+
+.info-card .icon {
+    width: 43px;
+    height: 43px;
+    background: #eaf3ed;
+    color: var(--green);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    margin-bottom: 17px;
+}
+
+.info-card h4 {
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.info-card p {
+    color: #758178;
+    font-size: 12px;
     line-height: 1.8;
 }
 
-@media(max-width:600px) {
-    .page {
-        padding: 15px 12px 30px;
+/* FOOTER */
+
+.footer {
+    background: var(--green-dark);
+    color: white;
+    padding: 38px 5% 20px;
+    border-top: 3px solid var(--gold);
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.footer-brand {
+    font-weight: 900;
+    font-size: 15px;
+    letter-spacing: .5px;
+}
+
+.footer-brand span {
+    display: block;
+    color: var(--gold-light);
+    font-size: 11px;
+    margin-top: 8px;
+    letter-spacing: 1px;
+}
+
+.footer-info {
+    text-align: right;
+    color: #b9cec1;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 27px auto 0;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    text-align: center;
+    color: #9bb0a3;
+    font-size: 10px;
+    letter-spacing: .4px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+
+    .topbar {
+        font-size: 9px;
+        padding: 9px 4%;
     }
 
-    .org-name {
-        font-size: 19px;
+    .header {
+        padding: 15px 4%;
     }
 
-    .hero-title {
-        font-size: 23px;
+    .header-inner {
+        align-items: center;
     }
 
-    .lookup {
-        padding: 18px 14px;
+    .brand-logo {
+        width: 53px;
+        height: 53px;
     }
 
-    .search-row {
+    .brand-text h1 {
+        font-size: 12px;
+    }
+
+    .brand-text p {
+        font-size: 9px;
+        letter-spacing: .5px;
+    }
+
+    .header-label {
+        font-size: 8px;
+    }
+
+    .header-label strong {
+        font-size: 9px;
+    }
+
+    .nav-inner {
+        padding: 12px 4%;
+    }
+
+    .hero {
+        padding: 55px 6% 70px;
+    }
+
+    .hero h2 {
+        font-size: 34px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .hero-meta {
+        gap: 18px;
+    }
+
+    .meta-item strong {
+        font-size: 11px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .search-card {
+        padding: 23px 18px;
+    }
+
+    .search-heading h3 {
+        font-size: 21px;
+    }
+
+    .search-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+    }
+
+    .search-form {
         flex-direction: column;
     }
 
-    .search-row button {
+    .search-form input,
+    .primary-button {
         width: 100%;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-section {
+        padding: 55px 0;
+    }
+
+    .info-heading h3 {
+        font-size: 23px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+
+    .footer-info {
+        text-align: left;
     }
 
     .marksheet {
@@ -382,64 +854,160 @@ body {
         font-size: 9px;
     }
 }
+
+@media(max-width:380px) {
+    .header-label {
+        display: none;
+    }
+
+    .hero h2 {
+        font-size: 29px;
+    }
+
+    .sheet-footer {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin-top: 40px;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div class="page">
+<!-- TOP BAR -->
+<div class="topbar">
+    <div>TAMIL NADU THOWHEED JAMATH</div>
+    <div class="topbar-right">CHENGALPATTU WEST DISTRICT</div>
+</div>
 
-    <header class="hero">
-        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+<!-- HEADER -->
+<header class="header">
+    <div class="header-inner">
 
-        <img src="./logo.png" class="logo" alt="TNTJ Logo">
+        <div class="brand">
+            <img src="./logo.png" class="brand-logo" alt="TNTJ Logo">
 
-        <div class="org-name">
-            TAMIL NADU THOWHEED JAMATH
+            <div class="brand-text">
+                <h1>TAMIL NADU THOWHEED JAMATH</h1>
+                <p>CHENGALPATTU WEST DISTRICT</p>
+            </div>
         </div>
 
-        <div class="district-name">
-            CHENGALPATTU WEST DISTRICT
+        <div class="header-label">
+            OFFICIAL DIGITAL PORTAL
+            <strong>EDUCATION & EXAMINATION</strong>
         </div>
 
-        <div class="hero-title">
-            EXAMINATION RESULTS 2026
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+    <div class="nav-inner">
+        <div class="nav-title">DARUTH THOWHEED MADRASA</div>
+
+        <div class="nav-status">
+            <span class="status-dot"></span>
+            EXAMINATION PORTAL
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+
+        <div class="hero-tag">OFFICIAL EXAMINATION PORTAL · 2026</div>
+
+        <h2>
+            DARUTH THOWHEED<br>
+            <span>MADRASA</span>
+        </h2>
+
+        <p class="hero-description">
+            Welcome to the official examination results portal of
+            Tamil Nadu Thowheed Jamath, Chengalpattu West District.
+            Access your examination results securely using your
+            registered number.
+        </p>
+
+        <div class="hero-meta">
+
+            <div class="meta-item">
+                <small>EXAMINATION</small>
+                <strong>Biography of Prophet Muhammad (PBUH)</strong>
+            </div>
+
+            <div class="meta-item">
+                <small>ACADEMIC YEAR</small>
+                <strong>2026</strong>
+            </div>
+
+            <div class="meta-item">
+                <small>DISTRICT</small>
+                <strong>Chengalpattu West</strong>
+            </div>
+
         </div>
 
-        <div class="hero-subtitle">
-            PROPHET MUHAMMAD (PBUH) BIOGRAPHY EXAMINATION
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="container content-area">
+
+    <section class="search-card">
+
+        <div class="search-heading">
+
+            <div>
+                <div class="section-label">STUDENT SERVICES</div>
+                <h3>Examination Results</h3>
+
+                <p>
+                    Enter your Register Number below to access
+                    your official examination marksheet.
+                </p>
+            </div>
+
+            <div class="search-icon">⌕</div>
+
         </div>
-    </header>
 
-    <section class="lookup">
+        <div class="search-form">
 
-        <div class="lookup-head">
-            <h2>CHECK YOUR RESULT</h2>
-            <p>Enter your Register Number to view your examination result</p>
-        </div>
-
-        <div class="search-row">
             <input
                 type="text"
                 id="registerNumber"
-                placeholder="Enter Register Number"
+                placeholder="Enter your Register Number"
                 autocomplete="off"
             >
 
-            <button type="button" id="searchButton" onclick="searchResult()">
-                CHECK RESULT
+            <button
+                type="button"
+                id="searchButton"
+                class="primary-button"
+                onclick="searchResult()"
+            >
+                CHECK RESULT →
             </button>
+
         </div>
 
-        <div class="hint">
-            Please enter your correct Register Number
+        <div class="search-help">
+            Please enter your correct Register Number as provided during registration.
         </div>
 
         <div id="notice"></div>
 
+        <!-- RESULT -->
         <div class="result" id="result">
 
-            <h2 class="result-heading">EXAMINATION MARKSHEET</h2>
+            <div class="result-top">
+                <h3>Student Marksheet</h3>
+                <div class="verified-label">✓ RESULT FOUND</div>
+            </div>
 
             <div class="marksheet" id="marksheet">
 
@@ -503,7 +1071,7 @@ body {
                     </div>
 
                     <div class="signature">
-                        Madrasa Co-ordination
+                        Madrasa Co-ordinator
                     </div>
 
                     <div class="signature">
@@ -518,9 +1086,14 @@ body {
 
             </div>
 
-            <div class="actions">
-                <button type="button" id="downloadButton" onclick="downloadMarksheet()">
-                    DOWNLOAD MARKSHEET PDF
+            <div class="download-area">
+                <button
+                    type="button"
+                    class="download-button"
+                    id="downloadButton"
+                    onclick="downloadMarksheet()"
+                >
+                    ↓ DOWNLOAD MARKSHEET PDF
                 </button>
             </div>
 
@@ -528,20 +1101,86 @@ body {
 
     </section>
 
-    <footer class="footer">
-        TAMIL NADU THOWHEED JAMATH<br>
-        CHENGALPATTU WEST DISTRICT
-    </footer>
+</main>
 
-</div>
+<!-- INFORMATION SECTION -->
+<section class="info-section">
+    <div class="container">
+
+        <div class="info-heading">
+            <small>STUDENT INFORMATION</small>
+            <h3>Examination Portal</h3>
+            <p>Important information for students accessing their examination results.</p>
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+                <div class="icon">01</div>
+                <h4>Register Number</h4>
+                <p>
+                    Use the Register Number assigned to you
+                    during the examination registration process.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">02</div>
+                <h4>View Your Result</h4>
+                <p>
+                    Enter your Register Number to view your
+                    student details and published examination marks.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">03</div>
+                <h4>Download Marksheet</h4>
+                <p>
+                    Download your examination marksheet
+                    in A4 PDF format for your records.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <div class="footer-brand">
+            TAMIL NADU THOWHEED JAMATH
+            <span>CHENGALPATTU WEST DISTRICT</span>
+        </div>
+
+        <div class="footer-info">
+            DARUTH THOWHEED MADRASA<br>
+            OFFICIAL EXAMINATION RESULTS PORTAL<br>
+            ACADEMIC YEAR 2026
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Tamil Nadu Thowheed Jamath · Chengalpattu West District
+    </div>
+
+</footer>
 
 <script>
+
 /* GOOGLE APPS SCRIPT API */
 const API_URL = "https://script.google.com/macros/s/AKfycbzpYge--za4bWgU0s64-_EVaf5sYG_ZklevZaBvcU343wOsZ-FxJNN5ZM1ylpW-y8LC/exec";
 
 /* SHOW MESSAGE */
 function showMessage(message, type) {
+
     const notice = document.getElementById("notice");
+
     notice.textContent = message;
     notice.className = type;
     notice.style.display = "block";
@@ -571,7 +1210,7 @@ function formatMarks(mark) {
     return value + "/100";
 }
 
-/* SEARCH RESULT USING JSONP */
+/* SEARCH RESULT */
 function searchResult() {
 
     const registerNumber = document
@@ -592,11 +1231,12 @@ function searchResult() {
 
     const callbackName = "resultCallback_" + Date.now();
 
-    let script = document.createElement("script");
+    const script = document.createElement("script");
 
     let completed = false;
 
     const timeout = setTimeout(function() {
+
         if (completed) return;
 
         completed = true;
@@ -610,6 +1250,7 @@ function searchResult() {
     }, 20000);
 
     function cleanup() {
+
         clearTimeout(timeout);
 
         if (script.parentNode) {
@@ -623,35 +1264,29 @@ function searchResult() {
         }
 
         searchButton.disabled = false;
-        searchButton.textContent = "CHECK RESULT";
+        searchButton.textContent = "CHECK RESULT →";
     }
 
     window[callbackName] = function(response) {
 
         if (completed) return;
-        completed = true;
 
+        completed = true;
         cleanup();
 
         try {
 
             if (!response || response.success !== true) {
+
                 showMessage(
                     response && response.message
                         ? response.message
                         : "No result found. Please check your Register Number.",
                     "error"
                 );
+
                 return;
             }
-
-            /*
-              Supports common Apps Script response structures:
-              response.student
-              response.data
-              response.result
-              or direct response fields.
-            */
 
             const student =
                 response.student ||
@@ -682,9 +1317,13 @@ function searchResult() {
                     : student.Mark;
 
             document.getElementById("studentName").textContent = name;
+
             document.getElementById("studentReg").textContent = reg;
+
             document.getElementById("studentBranch").textContent = branch;
-            document.getElementById("studentMark").textContent = formatMarks(mark);
+
+            document.getElementById("studentMark").textContent =
+                formatMarks(mark);
 
             document.getElementById("result").style.display = "block";
 
@@ -709,8 +1348,8 @@ function searchResult() {
     script.onerror = function() {
 
         if (completed) return;
-        completed = true;
 
+        completed = true;
         cleanup();
 
         showMessage(
@@ -730,22 +1369,27 @@ function searchResult() {
     document.body.appendChild(script);
 }
 
-/* DOWNLOAD MARKSHEET AS A4 PDF */
+/* DOWNLOAD A4 PDF */
 async function downloadMarksheet() {
 
     const marksheet = document.getElementById("marksheet");
+
     const downloadButton = document.getElementById("downloadButton");
 
-    if (!marksheet || document.getElementById("result").style.display === "none") {
+    if (!marksheet ||
+        document.getElementById("result").style.display === "none") {
+
         showMessage("Please check your result first.", "error");
         return;
     }
 
     if (typeof html2pdf === "undefined") {
+
         showMessage(
-            "PDF library could not load. Please check your internet connection and try again.",
+            "PDF library could not load. Please check your internet connection.",
             "error"
         );
+
         return;
     }
 
@@ -754,11 +1398,13 @@ async function downloadMarksheet() {
 
     try {
 
-        const studentReg = document.getElementById("studentReg").textContent.trim();
+        const studentReg =
+            document.getElementById("studentReg").textContent.trim();
 
         const safeReg = studentReg.replace(/[^a-zA-Z0-9_-]/g, "_");
 
         const options = {
+
             margin: [8, 8, 8, 8],
 
             filename: "TNTJ_Marksheet_" + safeReg + ".pdf",
@@ -792,33 +1438,40 @@ async function downloadMarksheet() {
             .from(marksheet)
             .save();
 
-        showMessage("Marksheet PDF downloaded successfully.", "success");
+        showMessage(
+            "Marksheet PDF downloaded successfully.",
+            "success"
+        );
 
     } catch(error) {
 
         console.error("PDF Download Error:", error);
 
         showMessage(
-            "PDF download failed. Please try again or check your internet connection.",
+            "PDF download failed. Please try again.",
             "error"
         );
 
     } finally {
 
         downloadButton.disabled = false;
-        downloadButton.textContent = "DOWNLOAD MARKSHEET PDF";
+        downloadButton.textContent = "↓ DOWNLOAD MARKSHEET PDF";
 
     }
 }
 
 /* ENTER KEY SEARCH */
-document.getElementById("registerNumber").addEventListener("keydown", function(event) {
+document.getElementById("registerNumber").addEventListener(
+    "keydown",
+    function(event) {
 
-    if (event.key === "Enter") {
-        searchResult();
+        if (event.key === "Enter") {
+            searchResult();
+        }
+
     }
+);
 
-});
 </script>
 
 </body>
